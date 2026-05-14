@@ -1,0 +1,12 @@
+{
+  "name": "eat-it-before-it-rots",
+  "version": "1.0.0",
+  "description": "Pantry Manager App",
+  "scripts": {
+    "dev": "pnpm --filter backend dev & pnpm --filter frontend dev",
+    "build": "pnpm --filter backend build && pnpm --filter frontend build"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

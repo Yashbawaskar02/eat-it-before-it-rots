@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+@layer base {
+  :root {
+    --primary:     #2D9B6F;
+    --primary-dark:#1e6e4d;
+    --warning:     #F59E0B;
+    --danger:      #EF4444;
+    --success:     #10B981;
+    --bg-base:     #F8FAF9;
+    --text-primary:#1A1F1C;
+    --text-muted:  #6B7280;
+    --card-bg:     #FFFFFF;
+    --border:      #E5E7EB;
+    
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    --primary:     #34D399;
+    --primary-dark:#059669;
+    --warning:     #FBBF24;
+    --danger:      #F87171;
+    --success:     #34D399;
+    --bg-base:     #111827;
+    --text-primary:#F9FAFB;
+    --text-muted:  #9CA3AF;
+    --card-bg:     #1F2937;
+    --border:      #374151;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}

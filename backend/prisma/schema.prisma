@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String         @id @default(uuid())
+  email            String         @unique
+  passwordHash     String
+  name             String
+  pushSubscription String?
+  createdAt        DateTime       @default(now())
+  pantryItems      PantryItem[]
+  notifications    Notification[]
+  RefreshTokens    RefreshToken[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model PantryItem {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  barcode      String?
+  name         String
+  brand        String?
+  category     String
+  imageUrl     String?
+  quantity     Float     @default(1)
+  unit         String    @default("pcs")
+  expiryDate   DateTime?
+  purchaseDate DateTime  @default(now())
+  location     String    @default("Pantry")
+  isConsumed   Boolean   @default(false)
+  consumedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  message   String
+  itemId    String?
+  isRead    Boolean  @default(false)
+  sentAt    DateTime @default(now())
+}
+
+model ProductCache {
+  barcode       String   @id
+  name          String
+  brand         String?
+  category      String
+  imageUrl      String?
+  suggestedUnit String   @default("pcs")
+  updatedAt     DateTime @updatedAt
+}
